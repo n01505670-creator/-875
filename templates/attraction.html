@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ attraction.name }} - Чукотка</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-globe-americas"></i> Чукотка
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> О сайте
+                </a>
+                <a href="/contacts" class="nav-link">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="attraction-detail">
+            <a href="/" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Назад к карте
+            </a>
+            
+            <div class="detail-header">
+                <h1>{{ attraction.name }}</h1>
+                <div class="detail-meta">
+                    <span class="meta-item">
+                        <i class="fas fa-map-marker-alt"></i> {{ attraction.location }}
+                    </span>
+                    {% if attraction.year > 0 %}
+                    <span class="meta-item">
+                        <i class="fas fa-calendar-alt"></i> Год основания: {{ attraction.year }}
+                    </span>
+                    {% endif %}
+                    <span class="meta-item">
+                        <i class="fas fa-{{
+                            'tree' if 'парк' in attraction.name.lower()
+                            else 'water' if 'озеро' in attraction.name.lower() or 'река' in attraction.name.lower()
+                            else 'archway' if 'аллея' in attraction.name.lower()
+                            else 'landmark' if 'музей' in attraction.name.lower() or 'арка' in attraction.name.lower()
+                            else 'globe-americas' if 'меридиан' in attraction.name.lower()
+                            else 'thermometer-three-quarters' if 'горячий' in attraction.description.lower()
+                            else 'umbrella-beach' if 'бухта' in attraction.name.lower() or 'лагуна' in attraction.name.lower()
+                            else 'history' if 'Гудым' in attraction.name
+                            else 'mountain'
+                        }}"></i>
+                        {{ 
+                            'Национальный парк' if 'парк' in attraction.name.lower()
+                            else 'Водный объект' if 'озеро' in attraction.name.lower() or 'река' in attraction.name.lower()
+                            else 'Археологический памятник' if 'аллея' in attraction.name.lower()
+                            else 'Культурный объект' if 'музей' in attraction.name.lower() or 'арка' in attraction.name.lower()
+                            else 'Географический объект' if 'меридиан' in attraction.name.lower()
+                            else 'Термальный источник' if 'горячий' in attraction.description.lower()
+                            else 'Прибрежный объект' if 'бухта' in attraction.name.lower() or 'лагуна' in attraction.name.lower()
+                            else 'Исторический объект' if 'Гудым' in attraction.name
+                            else 'Природный объект'
+                        }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="detail-content">
+                <div class="detail-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-{{
+                            'tree' if 'парк' in attraction.name.lower()
+                            else 'water' if 'озеро' in attraction.name.lower() or 'река' in attraction.name.lower()
+                            else 'archway' if 'аллея' in attraction.name.lower()
+                            else 'landmark' if 'музей' in attraction.name.lower() or 'арка' in attraction.name.lower()
+                            else 'globe-americas' if 'меридиан' in attraction.name.lower()
+                            else 'thermometer-three-quarters' if 'горячий' in attraction.description.lower()
+                            else 'umbrella-beach' if 'бухта' in attraction.name.lower() or 'лагуна' in attraction.name.lower()
+                            else 'history' if 'Гудым' in attraction.name
+                            else 'mountain'
+                        }}"></i>
+                        <p>{{ attraction.name }}</p>
+                    </div>
+                </div>
+                
+                <div class="detail-info">
+                    <h2><i class="fas fa-info-circle"></i> Описание</h2>
+                    <div class="detail-description">
+                        {{ attraction.details|safe }}
+                    </div>
+                    
+                    <div class="detail-features">
+                        <h3><i class="fas fa-list-ul"></i> Особенности</h3>
+                        <ul>
+                            <li>Уникальный объект Чукотского автономного округа</li>
+                            <li>Представляет культурную и историческую ценность</li>
+                            <li>Популярное место для туристов</li>
+                            <li>Охраняется государством</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-tips">
+                        <h3><i class="fas fa-lightbulb"></i> Советы для посещения</h3>
+                        <ul>
+                            <li>Лучшее время для посещения: летние месяцы (июль-август)</li>
+                            <li>Рекомендуется нанять местного гида</li>
+                            <li>Не забудьте теплую одежду даже летом</li>
+                            <li>Уважайте местные традиции и природу</li>
+                            <li>Согласуйте визит с местными властями</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-map">
+                <h3><i class="fas fa-map"></i> Расположение на карте</h3>
+                <div class="mini-map">
+                    <p>Объект находится в {{ attraction.location }}</p>
+                    <p><strong>Координаты:</strong> Для уточнения координат обратитесь в местную администрацию</p>
+                    <a href="/" class="btn-map">
+                        <i class="fas fa-external-link-alt"></i> Посмотреть на карте
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content" style="text-align: center; color: white;">
+            <p>&copy; 2026 Интерактивная карта Чукотки</p>
+            <p>Сайт создан для образовательных целей</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Карта Чукотки</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-globe-americas"></i> Чукотка
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> О сайте
+                </a>
+                <a href="/contacts" class="nav-link active">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="contacts-page">
+            <h1><i class="fas fa-address-card"></i> Контакты</h1>
+            
+            <div class="author-info">
+                <div class="author-card">
+                    <div class="author-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2>Об авторе сайта</h2>
+                    <p class="author-name">Киреенок Владимир Викторович</p>
+                    
+                    <div class="author-details">
+                        <div class="detail-item">
+                            <i class="fas fa-briefcase"></i>
+                            <div>
+                                <strong>Класс обучения:</strong>
+                                <p>10 "Б"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Обучаюсь:</strong>
+                                <p>МБОУ "Центр образования посёлка городского типа Угольные Копи"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <div>
+                                <strong>Специализация:</strong>
+                                <p>Арктический туризм, культура народов Севера</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-history"></i>
+                            <div>
+                                <strong>Опыт работы по созданию сайтов:</strong>
+                                <p>с 13 лет я начал заниматься программированием и сейчас у меня достаточно знаний в языках HTML, CSS, Python, JavaScript, чтобы написать этот сайт</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="author-bio">
+                        <h3><i class="fas fa-book-open"></i> Биография</h3>
+                        <p>Более 15 лет занимаюсь изучением и популяризацией культурного наследия Чукотки. Организовал более 50 экспедиций по региону, участвовал в создании нескольких туристических маршрутов. Автор книг и статей о природе и культуре Крайнего Севера.</p>
+                    </div>
+                </div>
+                
+              
+                    </div>
+                </div>
+            </div>
+            <!-- Красивая форма с Formspree -->
+<div class="form-section">
+    <div class="form-header">
+        <h2 class="form-title">
+            <i class="fas fa-paper-plane"></i> Напишите мне
+        </h2>
+        <p class="form-subtitle">
+            Заполните форму ниже, и я отвечу вам в течение 24 часов
+        </p>
+    </div>
+    
+    <!-- Форма Formspree -->
+    <form id="feedbackForm" 
+          action="https://formspree.io/f/mojnvebd" 
+          method="POST"
+          class="contact-form">
+        
+        <!-- Скрытые поля Formspree -->
+        <input type="hidden" name="_subject" value="Новое сообщение с сайта Карта Чукотки">
+        <input type="hidden" name="_language" value="ru">
+        
+        <!-- Имя -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i> Ваше имя <span class="required-star">*</span>
+                </label>
+                <input type="text" 
+                       id="name" 
+                       name="name" 
+                       class="form-input" 
+                       placeholder="Иван Иванов"
+                       required
+                       aria-label="Ваше имя">
+                <p class="form-hint">Как к вам обращаться?</p>
+            </div>
+            
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i> Ваш email <span class="required-star">*</span>
+                </label>
+                <input type="email" 
+                       id="email" 
+                       name="_replyto"  
+                       class="form-input" 
+                       placeholder="ваш@email.com"
+                       required
+                       aria-label="Ваш email">
+                <p class="form-hint">На этот адрес придёт ответ</p>
+            </div>
+        </div>
+        
+        <!-- Тема -->
+        <div class="form-group">
+            <label for="subject">
+                <i class="fas fa-tag"></i> Тема сообщения
+            </label>
+            <input type="text" 
+                   id="subject" 
+                   name="_subject"  
+                   class="form-input" 
+                   placeholder="Например: Вопрос по карте Чукотки"
+                   aria-label="Тема сообщения">
+            <p class="form-hint">Кратко опишите тему вашего обращения</p>
+        </div>
+        
+        <!-- Сообщение -->
+        <div class="form-group">
+            <label for="message">
+                <i class="fas fa-comment-alt"></i> Ваше сообщение <span class="required-star">*</span>
+            </label>
+            <textarea id="message" 
+                      name="message" 
+                      class="form-input" 
+                      placeholder="Здравствуйте! Я хотел бы добавить на карту..."
+                      rows="5"
+                      required
+                      aria-label="Ваше сообщение"></textarea>
+            <p class="form-hint">Опишите ваш вопрос или предложение подробно</p>
+        </div>
+        <!-- Анти-спам поле (honeypot) -->
+        <div style="position: absolute; left: -5000px;" aria-hidden="true">
+            <input type="text" name="_gotcha" tabindex="-1">
+        </div>
+        
+        <!-- Кнопка отправки -->
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane"></i>
+            <span class="btn-text">Отправить сообщение</span>
+            <span class="btn-loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Отправка...
+            </span>
+        </button>
+        
+        <!-- Сообщения формы -->
+        <div id="successMessage" class="form-success" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <h3>Сообщение отправлено!</h3>
+            <p>Спасибо за ваше обращение. Я свяжусь с вами в ближайшее время.</p>
+            <p><small>Обычно ответ приходит в течение 24 часов</small></p>
+        </div>
+        
+        <div id="errorMessage" class="form-error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>Ошибка отправки</h3>
+            <p>Произошла ошибка. Пожалуйста, попробуйте ещё раз или напишите мне напрямую.</p>
+        </div>
+    </form>
+    
+    <!-- Альтернативные способы связи -->
+    <div class="contact-alternatives">
+        <p style="text-align: center; color: #666; margin-top: 40px; padding-top: 30px; border-top: 2px solid #f0f0f0;">
+            <i class="fas fa-info-circle"></i>
+            Вы также можете написать мне напрямую в 
+            <a href="https://t.me/Chykotanin" class="social-link">Telegram</a> 
+            или 
+            <a href="https://vk.com/id409643183" class="social-link">ВКонтакте</a>
+        </p>
+    </div>
+</div>
+            
+    <footer class="footer">
+        <div class="footer-content" style="text-align: center; color: white;">
+            <p>&copy; 2026 Интерактивная карта Чукотки. Все права защищены.</p>
+            <p>Сайт создан для образовательных целей</p>
+        </div>
+    </footer>
+</body>
+</html>

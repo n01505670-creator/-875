@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная карта Чукотки</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-globe-americas"></i> Чукотка
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> О сайте
+                </a>
+                <a href="/contacts" class="nav-link">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <header class="page-header">
+            <h1><i class="fas fa-map-marked-alt"></i> Интерактивная карта Чукотки</h1>
+            <p class="subtitle">Исследуйте уникальные достопримечательности самого восточного региона России</p>
+        </header>
+
+        <!-- Карта -->
+<div class="map-container">
+    <div class="map-wrapper">
+        <!-- Карта-изображение с интерактивными областями -->
+        <img src="/static/images/1234 (1) (1).jpg" alt="Карта Чукотки" usemap="#chukotka-map" class="map-image">
+        
+        <!-- Интерактивные области для районов -->
+        <map name="chukotka-map">
+            {% for district in districts %}
+            <area 
+                shape="rect" 
+                coords="{{ district.coords }}"
+                alt="{{ district.name }}"
+                title="{{ district.name }}"
+                data-district="{{ district.id }}"
+                onmouseover="highlightDistrict('{{ district.id }}')"
+                onmouseout="unhighlightDistrict('{{ district.id }}')"
+            >
+            {% endfor %}
+        </map>
+
+        <!-- Слой для интерактивных меток -->
+        <div class="markers-layer">
+            <!-- Метки будут созданы через JavaScript -->
+        </div>
+    </div>
+
+    <!-- Легенда карты -->
+    <div class="legend">
+        <h3><i class="fas fa-key"></i> Легенда</h3>
+        
+        <!-- Районы -->
+        <h4>Районы Чукотки:</h4>
+        <div class="legend-item">
+            <span class="legend-icon" style="background-color: #c3e0a8;"></span>
+            <span>Иультинский район</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon" style="background-color: #fdd598;"></span>
+            <span>Чукотский район</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon" style="background-color: #c1dee4;"></span>
+            <span>Провиденский район</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon" style="background-color: #f8c2da;"></span>
+            <span>Анадырский район</span>
+        </div>
+        
+        <!-- Типы достопримечательностей -->
+        <h4>Типы достопримечательностей:</h4>
+        <div class="legend-item">
+            <span class="legend-icon"><i class="fas fa-mountain" style="color: #4CAF50;"></i></span>
+            <span>Природные объекты</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon"><i class="fas fa-archway" style="color: #795548;"></i></span>
+            <span>Археологические памятники</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon"><i class="fas fa-water" style="color: #2196F3;"></i></span>
+            <span>Водные объекты</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon"><i class="fas fa-landmark" style="color: #f44336;"></i></span>
+            <span>Музеи и культурные объекты</span>
+        </div>
+    </div>
+</div>
+        <!-- Список достопримечательностей -->
+        <div class="attractions-grid">
+            <h2><i class="fas fa-star"></i> Достопримечательности Чукотки</h2>
+            <div class="attractions-container">
+                {% for key, attraction in attractions.items() %}
+                <div class="attraction-card" data-attraction="{{ key }}">
+                    <div class="attraction-image">
+                        <i class="fas fa-{{
+                            'mountain' if 'озеро' in attraction.name.lower() or 'парк' in attraction.description.lower() 
+                            else 'water' if 'река' in attraction.name.lower() or 'озеро' in attraction.name.lower()
+                            else 'archway' if 'аллея' in attraction.name.lower() or 'петроглиф' in attraction.description.lower()
+                            else 'landmark' if 'музей' in attraction.name.lower() or 'арка' in attraction.name.lower()
+                            else 'globe-americas' if 'меридиан' in attraction.name.lower()
+                            else 'thermometer-three-quarters' if 'горячий' in attraction.description.lower()
+                            else 'umbrella-beach' if 'бухта' in attraction.name.lower() or 'лагуна' in attraction.name.lower()
+                            else 'history' if 'Гудым' in attraction.name
+                            else 'map-marker-alt'
+                        }}"></i>
+                    </div>
+                    <div class="attraction-content">
+                        <h3>{{ attraction.name }}</h3>
+                        <p class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i> {{ attraction.location }}
+                        </p>
+                        <p class="attraction-year">
+                            <i class="fas fa-calendar-alt"></i> {{ attraction.year if attraction.year > 0 else "Природный объект" }}
+                        </p>
+                        <p class="attraction-desc">{{ attraction.description }}</p>
+                        <a href="/attraction/{{ key }}" class="btn-details">
+                            <i class="fas fa-external-link-alt"></i> Подробнее
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для быстрого просмотра -->
+    <div class="modal" id="attractionModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content" style="text-align: center; color: white;">
+            <p>&copy; 2026 Интерактивная карта Чукотки. Все права защищены.</p>
+            <p>Сайт создан для образовательных целей</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

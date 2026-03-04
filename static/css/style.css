@@ -1,0 +1,1313 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Навигация */
+.navbar {
+    background: linear-gradient(90deg, #1a237e 0%, #283593 100%);
+    padding: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo:hover {
+    color: #bbdefb;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Заголовок страницы */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    border-radius: 15px;
+    color: white;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Контейнер карты */
+.map-container {
+    position: relative;
+    margin: 30px 0;
+    border-radius: 15px;
+    background: white;
+    /* Убираем overflow: hidden */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    /* Добавляем overflow: hidden только для картинки */
+    overflow: hidden;
+    border-radius: 15px;
+}
+.map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.markers-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Метки на карте */
+.marker {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    border: 2px solid white;
+}
+
+.marker:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.marker i {
+    color: white;
+    font-size: 16px;
+}
+
+/* Подсказки для меток - ИСПРАВЛЕННЫЕ */
+.marker-tooltip {
+    position: fixed;
+    background: rgba(26, 35, 126, 0.98);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    width: 280px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    pointer-events: auto;
+    animation: fadeIn 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ОДНА стрелка - используем ::before */
+.marker-tooltip::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+/* Подсказка сверху - стрелка вниз */
+.marker-tooltip.tooltip-top::before {
+    border-width: 0 8px 8px 8px;
+    border-color: transparent transparent rgba(26, 35, 126, 0.98) transparent;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Подсказка снизу - стрелка вверх */
+.marker-tooltip.tooltip-bottom::before {
+    border-width: 8px 8px 0 8px;
+    border-color: rgba(26, 35, 126, 0.98) transparent transparent transparent;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Подсказка слева - стрелка вправо */
+.marker-tooltip.tooltip-left::before {
+    border-width: 8px 0 8px 8px;
+    border-color: transparent transparent transparent rgba(26, 35, 126, 0.98);
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Подсказка справа - стрелка влево */
+.marker-tooltip.tooltip-right::before {
+    border-width: 8px 8px 8px 0;
+    border-color: transparent rgba(26, 35, 126, 0.98) transparent transparent;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tooltip-content h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.tooltip-content p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tooltip-content em {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Информационный блок для районов */
+.district-info {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border-left: 4px solid #1a237e;
+    transition: all 0.3s ease;
+}
+
+.district-info h3 {
+    color: #1a237e;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.district-info p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Легенда карты */
+.legend {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.legend h3 {
+    margin-bottom: 15px;
+    color: #1a237e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend h4 {
+    margin: 20px 0 10px;
+    color: #283593;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.legend-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    background: #ccc;
+}
+
+/* Карточки достопримечательностей на главной */
+.attractions-grid {
+    margin-top: 40px;
+}
+
+.attractions-grid h2 {
+    color: #1a237e;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.8rem;
+}
+
+.attractions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.attraction-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.attraction-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.attraction-image {
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.attraction-image i {
+    font-size: 4rem;
+    opacity: 0.9;
+}
+
+.attraction-content {
+    padding: 20px;
+}
+
+.attraction-content h3 {
+    color: #1a237e;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.attraction-location, .attraction-year {
+    color: #666;
+    margin: 5px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.attraction-desc {
+    margin: 15px 0;
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.btn-details {
+    display: inline-block;
+    background: #1a237e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-details:hover {
+    background: #283593;
+    transform: translateY(-2px);
+}
+
+/* Стили для детальной страницы */
+.attraction-detail {
+    padding: 20px 0;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1a237e;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #f0f2ff;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e0e7ff;
+    transform: translateX(-3px);
+}
+
+.detail-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.detail-header h1 {
+    color: #1a237e;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    background: #f5f7ff;
+    border-radius: 20px;
+}
+
+.detail-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .detail-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.detail-image {
+    position: relative;
+}
+
+.image-placeholder {
+    height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.image-placeholder i {
+    font-size: 6rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.image-placeholder p {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Стили для детального описания */
+.detail-description {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.detail-description h3 {
+    color: #1a237e;
+    margin: 25px 0 15px;
+    font-size: 1.4rem;
+    border-left: 4px solid #667eea;
+    padding-left: 12px;
+}
+
+.detail-description h4 {
+    color: #283593;
+    margin: 20px 0 12px;
+    font-size: 1.2rem;
+}
+
+.detail-description p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.detail-description ul,
+.detail-description ol {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.detail-description li {
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.detail-description li:before {
+    content: "•";
+    color: #667eea;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.detail-features,
+.detail-tips {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9faff;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.detail-features h3,
+.detail-tips h3 {
+    color: #1a237e;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-features ul,
+.detail-tips ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.detail-features li,
+.detail-tips li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-features li:before,
+.detail-tips li:before {
+    content: "✓";
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.detail-map {
+    margin-top: 40px;
+    padding: 25px;
+    background: #f0f7ff;
+    border-radius: 12px;
+}
+
+.detail-map h3 {
+    color: #1a237e;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mini-map {
+    text-align: center;
+    padding: 20px;
+}
+
+.mini-map p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.btn-map {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-map:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.quick-view {
+    padding: 20px;
+}
+
+.quick-view h3 {
+    color: #1a237e;
+    margin-bottom: 15px;
+}
+
+.quick-view-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-close {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background: #e0e0e0;
+}
+
+/* Форма обратной связи */
+.form-section {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 40px;
+    background: linear-gradient(145deg, #ffffff, #f8f9ff);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(26, 35, 126, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #1a237e);
+}
+
+.form-title {
+    text-align: center;
+    color: #1a237e;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #1a237e;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding-left: 5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    color: #333;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    background-color: #fcfcff;
+}
+
+textarea.form-input {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.5;
+    padding: 15px 20px;
+}
+
+.form-hint {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 8px;
+    padding-left: 5px;
+    font-style: italic;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+.form-success {
+    background: #e8f5e9;
+    border: 2px solid #4caf50;
+    color: #2e7d32;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.form-success.show {
+    display: block;
+}
+
+.form-success i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #4caf50;
+}
+
+.form-error {
+    background: #ffebee;
+    border: 2px solid #f44336;
+    color: #c62828;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.form-error i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #f44336;
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.form-success.show {
+    animation: successPulse 0.5s ease;
+}
+
+.btn-submit.loading .btn-text {
+    display: none;
+}
+
+.btn-submit.loading .btn-loading {
+    display: inline-block !important;
+}
+
+/* Футер */
+.footer {
+    background: linear-gradient(90deg, #1a237e 0%, #283593 100%);
+    padding: 2rem 0;
+    margin-top: 40px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .page-header h1 {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .map-wrapper {
+        height: 400px;
+    }
+    
+    .attractions-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .detail-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .detail-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+        padding: 20px;
+    }
+    
+    .form-section {
+        padding: 20px;
+        margin: 20px 10px;
+    }
+    
+    .form-title {
+        font-size: 1.8rem;
+    }
+    
+    .btn-submit {
+        padding: 16px 25px;
+        font-size: 1rem;
+    }
+    
+    .marker-tooltip {
+        width: 250px;
+        padding: 12px;
+    }
+/* Улучшенные стили для меток */
+.marker {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    border: 2px solid white;
+    pointer-events: auto !important;
+}
+
+.marker:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    z-index: 11;
+}
+
+.marker i {
+    color: white;
+    font-size: 16px;
+}
+
+/* Упрощенные стили для подсказок */
+.marker-tooltip {
+    position: fixed;
+    background: rgba(26, 35, 126, 0.98);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    width: 280px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    pointer-events: auto;
+}
+
+/* Стрелка для подсказки сверху */
+.marker-tooltip.tooltip-top::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0 10px;
+    border-style: solid;
+    border-color: rgba(26, 35, 126, 0.98) transparent transparent transparent;
+}
+
+/* Стрелка для подсказки снизу */
+.marker-tooltip.tooltip-bottom::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent rgba(26, 35, 126, 0.98) transparent;
+}
+
+.tooltip-content h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.tooltip-content p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tooltip-content em {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Убираем все лишние стили стрелок */
+.marker-tooltip::before,
+[class*="arrow-"],
+.tooltip-arrow {
+    display: none !important;
+}
+
+/* Убираем старые псевдоэлементы */
+.marker-tooltip:not(.tooltip-top):not(.tooltip-bottom)::after {
+    display: none;
+}
+
+/* Убедимся, что слой с метками выше карты */
+.markers-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+/* Делаем карту некликабельной для событий мыши */
+.map-image {
+    pointer-events: none;
+}
+
+/* Для интерактивных областей районов */
+map area {
+    cursor: pointer;
+    outline: none;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .marker {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .marker i {
+        font-size: 14px;
+    }
+    
+    .marker-tooltip {
+        width: 250px;
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .marker-tooltip::after {
+        display: none; /* На мобильных скрываем стрелку */
+    }
+}
+
+@media (max-width: 480px) {
+    .marker {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .marker i {
+        font-size: 12px;
+    }
+    
+    .marker-tooltip {
+        width: 220px;
+        max-width: 90vw;
+        padding: 10px;
+    }
+}}
+/* ===== СТИЛИ ДЛЯ МЕТОК (ваш рабочий вариант) ===== */
+
+/* Контейнер для метки с подсказкой */
+.marker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transform: translate(-50%, -50%); /* Центрируем метку */
+    z-index: 10;
+}
+
+/* Сама иконка метки */
+.marker-icon {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border: 2px solid white;
+}
+
+.marker:hover .marker-icon {
+    transform: scale(1.2);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Подсказка как часть метки */
+.marker-tooltip {
+    position: absolute;
+    bottom: 100%; /* Над меткой */
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(26, 35, 126, 0.95);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    min-width: 200px;
+    max-width: 280px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    white-space: normal;
+    pointer-events: none;
+    text-align: left;
+}
+
+/* Стрелка, указывающая НА метку внизу */
+.marker-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%; /* Стрелка внизу подсказки */
+    left: 50%;
+    margin-left: -10px;
+    border-width: 10px 10px 0 10px;
+    border-style: solid;
+    border-color: rgba(26, 35, 126, 0.95) transparent transparent transparent;
+}
+
+/* Вариант: подсказка под меткой (если метка вверху экрана) */
+.marker-tooltip.tooltip-bottom {
+    bottom: auto;
+    top: 100%; /* Под меткой */
+    transform: translateX(-50%) translateY(10px);
+}
+
+.marker-tooltip.tooltip-bottom::after {
+    top: auto;
+    bottom: 100%; /* Стрелка вверху подсказки */
+    border-width: 0 10px 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent rgba(26, 35, 126, 0.95) transparent;
+}
+
+/* Показать подсказку при наведении на метку */
+.marker:hover .marker-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.marker:hover .marker-tooltip.tooltip-bottom {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Стили для содержимого подсказки */
+.marker-tooltip strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.marker-tooltip small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 5px;
+}
+
+.marker-tooltip em {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+/* Убедимся, что слой с метками корректно позиционирован */
+.markers-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+/* Убираем возможность выделения текста в метках */
+.marker {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .marker {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .marker-icon {
+        font-size: 14px;
+    }
+    
+    .marker-tooltip {
+        min-width: 180px;
+        max-width: 240px;
+        padding: 10px 12px;
+    }
+    
+    .marker-tooltip strong {
+        font-size: 13px;
+    }
+    
+    .marker-tooltip small {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .marker {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .marker-icon {
+        font-size: 12px;
+    }
+    
+    .marker-tooltip {
+        min-width: 160px;
+        max-width: 200px;
+        padding: 8px 10px;
+    }
+}
